@@ -60,7 +60,7 @@ jobs:
             context: .
             file: ./Dockerfile
             push: true
-            tags: ${{secrets.DOCKER_USERNAME}}/ basic-go-app:${{github.run_id}}
+            tags: ${{secrets.DOCKER_USERNAME}}/basic-go-app:${{github.run_id}}
     
    
     update-helm-chart:
@@ -77,7 +77,7 @@ jobs:
             
         - name: Update Helm Chart
           run: |
-            sed -i "s/tag:.*/tag: v${{github.run_id}}/" helm/go-web-app/values.yaml
+            sed -i 's/tag: .*/tag: "${{github.run_id}}"/' helm/go-web-app/values.yaml
     
         - name: Commit and push changes
           run: |
