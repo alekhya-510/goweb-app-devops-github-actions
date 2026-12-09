@@ -7,6 +7,6 @@ stage 1 : Deploying the go web application local
 
 clone the repo and cd to the repo and 
 
-bash```
+```
 go build -o main .
 ```
