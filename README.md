@@ -5,8 +5,15 @@ In this project we will see the end to end deployment of go-web application in t
 
 stage 1 : Deploying the go web application local
 
-clone the repo and cd to the repo and 
+building the go web application :
+
 
 ```
 go build -o main .
+```
+
+accessing locally using port 8080 :
+
+```
+http://localhost:8080
 ```
