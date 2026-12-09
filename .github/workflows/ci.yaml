@@ -91,4 +91,5 @@ jobs:
             git config --global user.email "alekhyakandregula@gmail.com"
             git add helm/go-web-app/values.yaml
             git commit -m "Update Helm chart with new image tag" .
+            git pull --rebase origin main
             git push origin main
