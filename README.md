@@ -4,13 +4,14 @@ Deploying go application through CI/CD CI: github actions and CD : ArgoCD
 In this project we will see the end to end deployment of go-web application in the cloud by using ci cd pipelines.
 The project is developed through CI/CD pipeline.CI implemented through github actions and CD implemented throgh ArgoCD.
 
-1. Deploying application local.
-2. Developing docker file.
-3. Creating eks cluster.
-4. Creating k8's manifests.
-5. Installing k8's through helm charts.
+1. Running the application locally
+2. Writing a Dockerfile
+3. Creating an EKS cluster
+4. Writing Kubernetes manifests & Packaging with Helm
+5. CI- Automating with GitHub Actions
+6. CD- , deploying with ArgoCD 
 
-**stage 1 : Deploying the go web application local**
+**stage 1 : Running the application locally**
 
 **Building the go web application :**
 
@@ -32,23 +33,27 @@ http://localhost:8080
 The server looks like this :
 ![](/images/go-web-local.jpg)
 
-**Stage 2: Developing Dockerfile:**
+**Stage 2: Writing the Dockerfile:**
 
-Dockerizing the application and dependencies.In this docker file is developed throgh multi stage this saves lots of memory and adopting distroless images,exposing the application through 8080 port.
+The Dockerfile uses a multi-stage build. The first stage compiles the Go binary, and the second stage copies only that binary into a distroless image. The final image is much smaller, which means faster pulls when Kubernetes schedules pods. It also contains no shell or package manager, which reduces the attack surface.
+Dockerizing the application and dependencies.
 
 **Building Dockerfile :**
 ```
 docker build -t alekhya510/basic-go-app:v1 .
 ```
-**Pushing to Dockerhub:**
+**Login and Pushing to Dockerhub:**
 
 ```
+docker login
+
 docker push alekhya510/basic-go-app:v1
 ```
 
-**Stage 3 : Creating eks cluster :**
+**Stage 3 : Creating the eks cluster :**
 
-Creating cluster in aws :
+Creating the cluster in aws :
+The cluster creation will take around 30 mins.
 
 ```
 eksctl create cluster --name go-web-app --region us-east-1
@@ -60,3 +65,30 @@ Cluster created as below:
 
 
 ![](images/eks-cluster-1.jpg)
+
+**Stage 4 :Writing k8's manifests and packaging with Helmcharts:**
+
+Once cluster ready In this stage, we deploy the application with plain manifests applied through kubectl. This shows what each object does before we move to Helm. 
+
+Helm lets you reuse one chart across environments by changing only the values file, so the same templates can deploy to dev, staging, and production.
+
+Once helm installed , we can create helm charts :
+
+```
+helm create go-web-app
+```
+Once the chart is ready, we can confirm that the manifests were converted into Helm templates and installed on the cluster.
+
+```
+kubectl get all
+kubectl get ingress
+```
+
+![](images/helm-chart.jpg)
+
+![](images/helm-install1.jpg)
+
+![](images/helm-install.jpg)
+
+
+
