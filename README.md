@@ -125,3 +125,28 @@ The CI pipeline runs successfully on every push to main. It builds the applicati
 
 
 ![](images/ci-pipeline.jpg)
+
+**6.CD-Deploying Gitops approach with ArgoCD**
+
+ArgoCD watches the Git repository for changes. When CI commits a new image tag to helm/go-web-app/values.yaml, ArgoCD detects the change and applies it to the EKS cluster. By default, it checks the repository about every three minutes.
+
+Installing Argocd operator :
+```
+kubectl create namespace argocd
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
+Once Argocd operator created change the type of service to Loadbalancer:
+
+```
+kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "LoadBalancer"}}'
+```
+We can get the lb url as below :
+```
+kubectl get svc argocd-server -n argocd
+```
+Argocd UI :
+
+![](images/argocd.jpg)
+
+The default user name is admin and initial password can be accessed from secret argocd-initial-admin-secret , later it is to be decoded.
+
