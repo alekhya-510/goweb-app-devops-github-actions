@@ -150,3 +150,8 @@ Argocd UI :
 
 The default user name is admin and initial password can be accessed from secret argocd-initial-admin-secret , later it is to be decoded.
 
+Through argocd ,we have deployed the application can be able to access the same 
+
+![](images/Argocd-cluster.jpg)
+
+![](images/final-deployment.jpg)
