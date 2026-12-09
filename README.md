@@ -103,3 +103,11 @@ We need to map the load balancer IP to the host in the Ingress in the local /etc
 nslookup a51d62571488040e6aa550140f43def4-cd321d7aeba66d44.elb.us-east-1.amazonaws.com
 ```
 
+We can see that AWS Network Load Balancer created to access the application externally :
+
+![](images/alb.jpg)
+
+Accessing the application the url go-web-app.local
+
+![](images/accessing-application.jpg)
+
