@@ -9,7 +9,7 @@ The project is developed through CI/CD pipeline.CI implemented through github ac
 3. Creating an EKS cluster
 4. Writing Kubernetes manifests & Packaging with Helm
 5. CI- Automating with GitHub Actions
-6. CD- , deploying with ArgoCD 
+6. CD- Deploying with ArgoCD 
 
 **stage 1 : Running the application locally**
 
@@ -90,5 +90,16 @@ kubectl get ingress
 
 ![](images/helm-install.jpg)
 
+To reach the application from outside the cluster, we install the Nginx Ingress controller. It creates an AWS load balancer that forwards requests to the Ingress rules, which route them to the go-web-app Service.
 
+```
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.11.1/deploy/static/provider/aws/deploy.yaml
+```
+![](images/ingress-controller.jpg)
+
+We need to map the load balancer IP to the host in the Ingress in the local /etc/hosts file.
+
+```
+nslookup a51d62571488040e6aa550140f43def4-cd321d7aeba66d44.elb.us-east-1.amazonaws.com
+```
 
