@@ -120,5 +120,8 @@ The CI pipeline (.github/workflows/ci.yaml) runs on every push to main. It skips
 3. push: builds the Docker image and pushes it to Docker Hub, tagged with the GitHub run ID.
 4. update-helm-chart: sets the new tag in helm/go-web-app/values.yaml and commits it to main. ArgoCD deploys this change in next stage.
 
-We can see that ci pipeline successfully :
+CI pipeline result :
+The CI pipeline runs successfully on every push to main. It builds the application, runs static analysis, pushes the image to Docker Hub, and commits the new tag to helm/go-web-app/values.yaml.
+
+
 ![](images/ci-pipeline.jpg)
