@@ -16,7 +16,7 @@ spec:
         app: go-web-app
     spec:
       containers:
-      - image: alekhya510/go-basic-app:{{ .Values.image.tag }}
+      - image: alekhya510/basic-go-app:{{ .Values.image.tag }}
         name: basic-go-app
         ports:
          - containerPort: 8080
