@@ -111,3 +111,14 @@ Accessing the application the url go-web-app.local
 
 ![](images/accessing-application.jpg)
 
+**5. CI- Automating with GitHub Actions**
+
+The CI pipeline (.github/workflows/ci.yaml) runs on every push to main. It skips changes to helm/, k8s/, and README.md, so the tag update doesn't trigger another build. It has four jobs:
+
+1. build: compiles the application with go build.
+2. Code-Quality: runs static analysis with golangci-lint. We fixed the issues it reported.
+3. push: builds the Docker image and pushes it to Docker Hub, tagged with the GitHub run ID.
+4. update-helm-chart: sets the new tag in helm/go-web-app/values.yaml and commits it to main. ArgoCD deploys this change in next stage.
+
+We can see that ci pipeline successfully :
+![](images/ci-pipeline.jpg)
