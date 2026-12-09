@@ -130,7 +130,7 @@ The CI pipeline runs successfully on every push to main. It builds the applicati
 
 ArgoCD watches the Git repository for changes. When CI commits a new image tag to helm/go-web-app/values.yaml, ArgoCD detects the change and applies it to the EKS cluster. By default, it checks the repository about every three minutes.
 
-Installing Argocd operator :
+Installing ArgoCD:
 ```
 kubectl create namespace argocd
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
