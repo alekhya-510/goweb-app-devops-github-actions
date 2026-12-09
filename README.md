@@ -23,4 +23,4 @@ http://localhost:8080
 ```
 
 The server looks like this :
-![]{images/go-web-local.jpg}
+![](/images/go-web-local.jpg)
